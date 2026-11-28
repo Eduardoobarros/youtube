@@ -161,6 +161,9 @@ final class WebViewStore: NSObject {
             let host = url.host?.lowercased() ?? ""
             if url.scheme == "https", host.hasSuffix("googleusercontent.com") || host.hasSuffix("ggpht.com") {
                 avatarURL = url
+                log.notice("foto da conta recebida")
+            } else {
+                log.notice("foto da conta ignorada: host \(host, privacy: .public)")
             }
             return
         }

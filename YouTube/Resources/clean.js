@@ -494,20 +494,51 @@
 
   var lastRouteSent = null;
 
-  // Foto da conta (o avatar continua no masthead escondido): manda ao app para o botão de conta.
+  // Foto da conta. O masthead fica escondido, então a <img> do avatar nunca
+  // carrega; a URL vem dos dados da barra do YouTube (ytInitialData ou os dados
+  // do componente), com a <img> só como último recurso.
   var lastAvatar = null;
+  function findAvatar(obj, depth) {
+    if (!obj || typeof obj !== "object" || depth > 8) return null;
+    if (obj.avatar && obj.avatar.thumbnails && obj.avatar.thumbnails.length) {
+      var t = obj.avatar.thumbnails;
+      return t[t.length - 1].url;
+    }
+    for (var k in obj) {
+      if (!Object.prototype.hasOwnProperty.call(obj, k)) continue;
+      var found = findAvatar(obj[k], depth + 1);
+      if (found) return found;
+    }
+    return null;
+  }
+  function avatarURL() {
+    var url = null;
+    try {
+      var topbar = window.ytInitialData && window.ytInitialData.topbar;
+      url = findAvatar(topbar, 0);
+    } catch (e) {}
+    if (!url) {
+      var els = document.querySelectorAll("ytd-topbar-menu-button-renderer, ytd-masthead");
+      for (var i = 0; i < els.length && !url; i++) {
+        try {
+          url = findAvatar(els[i].data || (els[i].__data && els[i].__data.data), 0);
+        } catch (e) {}
+      }
+    }
+    if (!url) {
+      var img = document.querySelector("#avatar-btn img");
+      url = img && (img.currentSrc || img.src);
+    }
+    if (!url) return null;
+    if (url.indexOf("//") === 0) url = "https:" + url;
+    return url.indexOf("https://") === 0 ? url.replace(/=s\d+(-[a-z0-9-]+)?$/, "=s96-c-k-c0x00ffffff-no-rj") : null;
+  }
   function sendAvatar() {
-    var img = document.querySelector(
-      "#avatar-btn img, ytd-topbar-menu-button-renderer #avatar-btn img, ytd-masthead #avatar-btn yt-img-shadow img"
-    );
-    var src = img && (img.currentSrc || img.src);
-    if (!src || src.indexOf("http") !== 0 || src === lastAvatar) return;
+    var src = avatarURL();
+    if (!src || src === lastAvatar) return;
     lastAvatar = src;
     try {
-      window.webkit.messageHandlers.ytc.postMessage({
-        type: "avatar",
-        url: src.replace(/=s\d+(-c)?/, "=s96-c"),
-      });
+      window.webkit.messageHandlers.ytc.postMessage({ type: "avatar", url: src });
     } catch (e) {}
   }
 
