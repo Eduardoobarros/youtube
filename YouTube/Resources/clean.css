@@ -1,0 +1,262 @@
+/* ==========================================================================
+   YouTube Clean - CSS injetado em document start (*.youtube.com)
+   ========================================================================== */
+
+/* ---------- 1. Masthead / guia (o app tem barra nativa) ---------- */
+#masthead-container,
+ytd-masthead,
+#guide,
+tp-yt-app-drawer#guide,
+tp-yt-app-drawer,
+ytd-mini-guide-renderer,
+ytd-guide-renderer,
+#guide-button,
+#frosted-glass {
+  display: none !important;
+}
+
+ytd-app {
+  --ytd-masthead-height: 0px !important;
+  --ytd-toolbar-height: 0px !important;
+  --app-drawer-width: 0px !important;
+  --ytd-mini-guide-width: 0px !important;
+}
+
+ytd-app[guide-persistent-and-visible] ytd-page-manager,
+ytd-app[mini-guide-visible] ytd-page-manager,
+ytd-page-manager,
+#page-manager {
+  margin-top: 0 !important;
+  margin-left: 0 !important;
+  margin-inline-start: 0 !important;
+}
+
+ytd-app #content.ytd-app {
+  padding-top: 0 !important;
+}
+
+/* barra de chips (home / inscrições / busca) */
+ytd-feed-filter-chip-bar-renderer,
+#chips-wrapper.ytd-feed-filter-chip-bar-renderer,
+ytd-rich-grid-renderer > #header {
+  display: none !important;
+}
+
+/* ---------- 2. Shorts em todo lugar ---------- */
+ytd-reel-shelf-renderer,
+ytd-rich-shelf-renderer[is-shorts],
+ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model-v2),
+ytd-rich-section-renderer:has(a[href^="/shorts/"]),
+grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+grid-shelf-view-model:has(ytm-shorts-lockup-view-model-v2),
+grid-shelf-view-model:has(a[href^="/shorts/"]),
+ytd-horizontal-card-list-renderer:has(a[href^="/shorts/"]),
+ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+ytd-rich-item-renderer[is-slim-media],
+ytd-video-renderer:has(a[href^="/shorts/"]),
+ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+ytd-playlist-video-renderer:has(a[href^="/shorts/"]),
+ytd-reel-item-renderer,
+yt-lockup-view-model:has(a[href^="/shorts/"]),
+shorts-lockup-view-model,
+shorts-lockup-view-model-v2,
+ytm-shorts-lockup-view-model,
+ytm-shorts-lockup-view-model-v2,
+ytd-video-renderer:has(badge-shape[aria-label="Shorts"]),
+ytd-video-renderer:has([overlay-style="SHORTS"]),
+ytd-grid-video-renderer:has([overlay-style="SHORTS"]),
+ytd-rich-item-renderer:has([overlay-style="SHORTS"]),
+/* guia */
+ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+ytd-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
+ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+/* aba Shorts no canal */
+yt-tab-shape[tab-title="Shorts"],
+tp-yt-paper-tab:has(a[href$="/shorts"]),
+/* chips "Shorts" na busca */
+yt-chip-cloud-chip-renderer:has(yt-formatted-string[title="Shorts"]),
+yt-chip-cloud-chip-renderer:has(chip-shape[aria-label="Shorts"]),
+chip-view-model:has(button[aria-label="Shorts"]),
+.ytc-hide {
+  display: none !important;
+}
+
+/* ---------- 3. Recomendações / end screens ---------- */
+ytd-watch-flexy #secondary,
+ytd-watch-flexy #secondary-inner,
+ytd-watch-flexy #related,
+ytd-watch-next-secondary-results-renderer,
+.ytp-ce-element,
+.ytp-endscreen-content,
+.ytp-autonav-endscreen-countdown-overlay,
+.ytp-autonav-endscreen,
+.videowall-endscreen,
+.ytp-endscreen-previous,
+.ytp-endscreen-next,
+.ytp-suggested-action,
+.ytp-pause-overlay,
+.ytp-pause-overlay-container,
+.ytp-player-content.ytp-iv-player-content,
+.ytp-cards-teaser,
+.ytp-cards-button,
+.iv-branding,
+.ytp-autonav-toggle-button-container,
+.ytp-fullscreen-grid,
+.ytp-fullerscreen-edu-button {
+  display: none !important;
+}
+
+/* ---------- 4. Comentários ---------- */
+#comments,
+ytd-comments,
+ytd-comments-entry-point-header-renderer,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"],
+ytd-engagement-panel-section-list-renderer[target-id*="comments"] {
+  display: none !important;
+}
+
+/* ---------- 5. Modo cinema em /watch ---------- */
+html.ytc-watch,
+html.ytc-watch body,
+html.ytc-watch ytd-app {
+  background: #000 !important;
+  overflow: hidden !important;
+  scrollbar-width: none !important;
+}
+html.ytc-watch ::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+html.ytc-watch #movie_player {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  z-index: 2147483000 !important;
+  background: #000 !important;
+}
+
+html.ytc-watch #movie_player .html5-video-container,
+html.ytc-watch #movie_player video.html5-main-video {
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  object-fit: contain !important;
+}
+
+/* containers do player não devem recortar o fixed */
+html.ytc-watch #player-container-outer,
+html.ytc-watch #player-container-inner,
+html.ytc-watch #player-container,
+html.ytc-watch #player-theater-container,
+html.ytc-watch #full-bleed-container,
+html.ytc-watch #player,
+html.ytc-watch #ytd-player,
+html.ytc-watch #container.ytd-player,
+html.ytc-watch .html5-video-player {
+  overflow: visible !important;
+  transform: none !important;
+  contain: none !important;
+}
+
+/* tudo abaixo do player */
+html.ytc-watch ytd-watch-flexy #below,
+html.ytc-watch ytd-watch-flexy #primary-inner > :not(#player),
+html.ytc-watch ytd-watch-metadata,
+html.ytc-watch #above-the-fold,
+html.ytc-watch #bottom-row,
+html.ytc-watch #panels,
+html.ytc-watch ytd-watch-flexy #secondary,
+html.ytc-watch tp-yt-iron-overlay-backdrop,
+html.ytc-watch ytd-popup-container ytd-mealbar-promo-renderer,
+html.ytc-watch #chat,
+html.ytc-watch #playlist {
+  display: none !important;
+}
+
+/* Sobreposição própria */
+#ytc-overlay {
+  display: none;
+}
+html.ytc-watch #ytc-overlay {
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  align-items: center;
+  gap: 14px;
+  /* left 88px: deixa livres os botões de janela do macOS (~80x28) */
+  padding: 10px 22px 40px 88px;
+  z-index: 2147483600;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+}
+html.ytc-watch.ytc-idle #ytc-overlay {
+  opacity: 0;
+}
+html.ytc-watch.ytc-idle,
+html.ytc-watch.ytc-idle #movie_player,
+html.ytc-watch.ytc-idle #movie_player * {
+  cursor: none !important;
+}
+html.ytc-watch.ytc-idle #movie_player .ytp-chrome-top,
+html.ytc-watch.ytc-idle #movie_player .ytp-chrome-bottom,
+html.ytc-watch.ytc-idle #movie_player .ytp-gradient-top,
+html.ytc-watch.ytc-idle #movie_player .ytp-gradient-bottom {
+  opacity: 0 !important;
+  transition: opacity 0.3s ease !important;
+}
+/* o título do próprio player é redundante com o overlay */
+html.ytc-watch #movie_player .ytp-chrome-top {
+  display: none !important;
+}
+html.ytc-fs #ytc-overlay {
+  padding-left: 16px;
+}
+/* em tela cheia o elemento fullscreen é o #movie_player; o overlay (no body) não aparece */
+
+#ytc-close {
+  pointer-events: auto;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 19px;
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 24px;
+  line-height: 38px;
+  text-align: center;
+  padding: 0;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+#ytc-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+#ytc-title {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100vw - 120px);
+}
