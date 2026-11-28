@@ -1,6 +1,6 @@
 # YouTube (cliente limpo para Mac)
 
-App pessoal para macOS: o youtube.com dentro de uma janela nativa, sem Shorts, sem a home de recomendações e sem comentários. Abre direto em **Inscrições**.
+App pessoal para macOS 26 ou mais recente: o youtube.com dentro de uma janela nativa, sem Shorts, sem a home de recomendações e sem comentários. Abre direto em **Inscrições**.
 
 ## Como rodar
 

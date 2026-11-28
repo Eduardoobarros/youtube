@@ -3,22 +3,18 @@ import SwiftUI
 struct ContentView: View {
     let store: WebViewStore
     @State private var query = ""
-    @State private var searchFocused = false
+    @FocusState private var searchFocused: Bool
     @AppStorage("tema") private var theme = Theme.system
 
     var body: some View {
-        YouTubeWebView(store: store)
-            .ignoresSafeArea(.container, edges: store.cinemaMode ? .all : [])
+        YouTubeWebView(store: store, cinemaMode: store.cinemaMode)
+            .ignoresSafeArea(.container, edges: .top)
             .background(store.isWatch ? Color.black : Color.clear)
+            .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
             .frame(minWidth: 960, minHeight: 560)
             .navigationTitle("YouTube")
             .toolbar(store.cinemaMode ? .hidden : .visible, for: .windowToolbar)
             .toolbar { toolbarContent }
-            .searchable(text: $query, isPresented: $searchFocused, placement: .toolbar, prompt: "Buscar no YouTube")
-            .onSubmit(of: .search) {
-                store.search(query)
-                searchFocused = false
-            }
             .onChange(of: store.searchFocusRequest) {
                 DispatchQueue.main.async { searchFocused = true }
             }
@@ -41,13 +37,44 @@ struct ContentView: View {
         }
 
         ToolbarItem(placement: .principal) {
-            HStack(spacing: 2) {
-                ForEach(YTTab.allCases) { tab in
+            HStack(spacing: 0) {
+                let tabs = YTTab.allCases
+                ForEach(Array(tabs.enumerated()), id: \.element) { index, tab in
+                    if index > 0 {
+                        // Divisória fina só entre abas não selecionadas, como na referência.
+                        let hidden = store.currentTab == tab || store.currentTab == tabs[index - 1]
+                        Rectangle()
+                            .fill(Color.primary.opacity(hidden ? 0 : 0.12))
+                            .frame(width: 1, height: 14)
+                    }
                     TabPill(title: tab.title, selected: store.currentTab == tab) { store.open(tab) }
                 }
             }
             .padding(.horizontal, 4)
             .fixedSize()
+        }
+
+        ToolbarItem(placement: .primaryAction) {
+            Button { store.toggleWindowFullscreen() } label: {
+                Label("Tela cheia", systemImage: "display")
+            }
+            .help("Tela cheia")
+        }
+
+        ToolbarItem(placement: .primaryAction) {
+            HStack(spacing: 6) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(.secondary)
+                TextField("Buscar no YouTube", text: $query)
+                    .textFieldStyle(.plain)
+                    .focused($searchFocused)
+                    .onSubmit {
+                        store.search(query)
+                        searchFocused = false
+                    }
+            }
+            .padding(.horizontal, 10)
+            .frame(width: 300)
         }
 
         ToolbarItemGroup(placement: .primaryAction) {
