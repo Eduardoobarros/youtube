@@ -9,7 +9,7 @@ struct YouTubeApp: App {
             ContentView(store: store)
         }
         .defaultSize(width: 1200, height: 800)
-        .windowToolbarStyle(.unifiedCompact(showsTitle: false))
+        .windowToolbarStyle(.unified(showsTitle: false))
         .commands {
             CommandGroup(replacing: .newItem) {}
             CommandGroup(replacing: .printItem) {}
