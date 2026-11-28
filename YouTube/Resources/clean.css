@@ -260,3 +260,9 @@ html.ytc-fs #ytc-overlay {
   text-overflow: ellipsis;
   max-width: calc(100vw - 120px);
 }
+
+/* Painel lateral de playlists (Assistir mais tarde etc.): o YouTube o posiciona
+   descontando a largura do guia, que escondemos; sem isso ele cobre a lista. */
+yt-page-header-renderer.page-header-sidebar {
+  left: 0 !important;
+}

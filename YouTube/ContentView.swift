@@ -5,6 +5,7 @@ struct ContentView: View {
     @State private var query = ""
     @FocusState private var searchFocused: Bool
     @AppStorage("tema") private var theme = Theme.system
+    @State private var showAccount = false
 
     var body: some View {
         YouTubeWebView(store: store, cinemaMode: store.cinemaMode)
@@ -89,21 +90,72 @@ struct ContentView: View {
     @ViewBuilder
     private var accountButton: some View {
         if store.isLoggedIn {
-            Menu {
-                Button("Trocar de conta") { store.signIn() }
-                Divider()
-                Button("Sair") { store.signOut() }
-            } label: {
-                Label("Conta", systemImage: "person.crop.circle")
+            Button { showAccount.toggle() } label: {
+                AccountAvatar(url: store.avatarURL)
             }
-            .menuIndicator(.hidden)
             .help("Conta")
+            .popover(isPresented: $showAccount, arrowEdge: .bottom) {
+                VStack(alignment: .leading, spacing: 2) {
+                    PopoverRow(title: "Trocar de conta", systemImage: "person.2") {
+                        showAccount = false
+                        store.signIn()
+                    }
+                    PopoverRow(title: "Sair", systemImage: "rectangle.portrait.and.arrow.right") {
+                        showAccount = false
+                        store.signOut()
+                    }
+                }
+                .padding(6)
+            }
         } else {
             Button { store.signIn() } label: {
                 Label("Entrar", systemImage: "person.crop.circle.badge.plus")
             }
             .help("Fazer login com sua conta Google")
         }
+    }
+}
+
+private struct PopoverRow: View {
+    let title: String
+    let systemImage: String
+    let action: () -> Void
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(hovering ? 0.08 : 0)))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering = $0 }
+        .frame(width: 180)
+    }
+}
+
+/// Foto da conta em círculo; ícone genérico enquanto ela não carrega.
+private struct AccountAvatar: View {
+    let url: URL?
+
+    var body: some View {
+        AsyncImage(url: url) { phase in
+            if let image = phase.image {
+                image.resizable().scaledToFill()
+            } else {
+                Image(systemName: "person.crop.circle")
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(.primary)
+            }
+        }
+        .frame(width: 22, height: 22)
+        .clipShape(Circle())
+        .overlay(Circle().strokeBorder(Color.primary.opacity(0.1), lineWidth: 0.5))
+        .accessibilityLabel("Conta")
     }
 }
 

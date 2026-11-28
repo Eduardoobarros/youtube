@@ -18,6 +18,8 @@ final class WebViewStore: NSObject {
     private(set) var canGoBack = false
     private(set) var canGoForward = false
     private(set) var isLoggedIn = false
+    /// Foto da conta, enviada pelo clean.js.
+    private(set) var avatarURL: URL?
     /// Incrementado para pedir foco no campo de busca (⌘L).
     private(set) var searchFocusRequest = 0
     /// Mostra a barra mesmo no modo cinema (ex.: após ⌘L).
@@ -152,8 +154,17 @@ final class WebViewStore: NSObject {
 
     /// Mensagens do clean.js: {type:"route", url, isWatch}.
     fileprivate func handleMessage(_ body: Any) {
-        guard let dict = body as? [String: Any], dict["type"] as? String == "route",
-              let s = dict["url"] as? String, let url = URL(string: s) else { return }
+        guard let dict = body as? [String: Any], let s = dict["url"] as? String,
+              let url = URL(string: s) else { return }
+        if dict["type"] as? String == "avatar" {
+            // Só aceita imagens dos CDNs de avatar do Google.
+            let host = url.host?.lowercased() ?? ""
+            if url.scheme == "https", host.hasSuffix("googleusercontent.com") || host.hasSuffix("ggpht.com") {
+                avatarURL = url
+            }
+            return
+        }
+        guard dict["type"] as? String == "route" else { return }
         if YT.isRoot(url) { navigate(to: YT.home); return }
         if let watch = YT.shortsReplacement(url) { navigate(to: watch); return }
         currentURL = url
@@ -168,6 +179,7 @@ final class WebViewStore: NSObject {
             }
             MainActor.assumeIsolated {
                 if self?.isLoggedIn != logged { self?.isLoggedIn = logged }
+                if !logged { self?.avatarURL = nil }
             }
         }
     }

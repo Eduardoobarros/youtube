@@ -494,6 +494,23 @@
 
   var lastRouteSent = null;
 
+  // Foto da conta (o avatar continua no masthead escondido): manda ao app para o botão de conta.
+  var lastAvatar = null;
+  function sendAvatar() {
+    var img = document.querySelector(
+      "#avatar-btn img, ytd-topbar-menu-button-renderer #avatar-btn img, ytd-masthead #avatar-btn yt-img-shadow img"
+    );
+    var src = img && (img.currentSrc || img.src);
+    if (!src || src.indexOf("http") !== 0 || src === lastAvatar) return;
+    lastAvatar = src;
+    try {
+      window.webkit.messageHandlers.ytc.postMessage({
+        type: "avatar",
+        url: src.replace(/=s\d+(-c)?/, "=s96-c"),
+      });
+    } catch (e) {}
+  }
+
   function onRoute() {
     // Redireciona rotas proibidas que chegaram por SPA
     var id = shortsId(location.pathname);
@@ -540,6 +557,9 @@
           });
       } catch (e) {}
     }
+    sendAvatar();
+    setTimeout(sendAvatar, 1500);
+    setTimeout(sendAvatar, 5000);
     schedule();
   }
 
